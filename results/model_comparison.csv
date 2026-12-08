@@ -1,0 +1,12 @@
+rank,model,validation_rmspe,notebook,run
+1,Hybrid ANN + CNN + Market Context,0.24535851,08_Cross_Stock_Market_Features.ipynb,latest_saved
+2,Hybrid ANN + CNN,0.26565245,07_Hybrid_ANN_CNN.ipynb,latest_saved
+3,ANN A1,0.27263216420635195,02_Feature_Engineering_ANN.ipynb,latest_saved
+4,LightGBM A1,0.2781860554232855,02_Feature_Engineering_ANN.ipynb,latest_saved
+5,LightGBM A0,0.28358785361065764,02_Feature_Engineering_ANN.ipynb,latest_saved
+6,Transformer,0.2862048,06_Transformer.ipynb,latest_saved
+7,1D CNN,0.28627488,03_1D_CNN.ipynb,latest_saved
+8,CNN-LSTM,0.30078414,05_CNN_LSTM.ipynb,latest_saved
+9,LSTM,0.30320194,04_LSTM.ipynb,latest_saved
+10,Ridge A0,0.3248774395582178,02_Feature_Engineering_ANN.ipynb,latest_saved
+11,Persistence baseline,0.33142650023831016,02_Feature_Engineering_ANN.ipynb,latest_saved

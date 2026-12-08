@@ -1,0 +1,11 @@
+# Principal research notebook dependencies (unpinned).
+# Historical versions were not fully recorded; Colab supplies google.colab.
+numpy
+pandas
+matplotlib
+pyarrow
+scikit-learn
+lightgbm
+tensorflow
+kaggle
+jupyter

@@ -20,8 +20,9 @@ Using historical order-book and trade data, we compare statistical baselines, tr
 | Stock-time examples | 428,932 |
 | Anonymous stocks | 112 |
 | Model configurations evaluated | 11 |
-| Best validation RMSPE | **0.2447** |
-| RMSPE reduction vs. persistence | **26.2%** |
+| Original reported validation RMSPE | **0.2447** |
+| Latest saved final-model RMSPE | **0.2454** |
+| RMSPE reduction vs. persistence (original / latest) | **26.2% / 26.0%** |
 
 The standalone ANN outperformed every standalone sequence model. Combining engineered summaries with CNN-based temporal features improved results further, and adding cross-stock context produced the lowest validation error.
 
@@ -91,7 +92,13 @@ All configurations use the same grouped validation split and are compared using 
 
 The persistence baseline forecasts future volatility using current realized volatility without fitting a model.
 
-### Incremental comparison
+The table above reflects the original reported research comparison. The published final notebook contains a later training run (0.24535851 vs. the originally reported 0.24467261). Both are internal validation results.
+
+![Latest saved model comparison](results/model_comparison.png)
+
+[Detailed results](results/README.md) · [Model comparison CSV](results/model_comparison.csv) · [Final model runs](results/final_model_runs.csv)
+
+### Incremental comparison (original research run)
 
 | Comparison | Relative reduction in RMSPE |
 |---|---:|
@@ -122,18 +129,26 @@ Future directions include grouped cross-validation, multiple random seeds, an un
 
 ## Repository and reproducibility
 
-The experimental workflow covers:
+The eight original executed notebooks are available in order:
 
-1. Data exploration and statistical baselines
-2. Feature engineering and ANN
-3. 1D CNN
-4. LSTM
-5. CNN-LSTM
-6. Transformer
-7. Hybrid ANN + CNN
-8. Hybrid with cross-stock market features
+1. [Understanding the data](notebooks/01_Understanding_Data.ipynb)
+2. [Feature engineering, baselines and ANN](notebooks/02_Feature_Engineering_ANN.ipynb)
+3. [1D CNN and sequence generation](notebooks/03_1D_CNN.ipynb)
+4. [LSTM](notebooks/04_LSTM.ipynb)
+5. [CNN-LSTM](notebooks/05_CNN_LSTM.ipynb)
+6. [Transformer](notebooks/06_Transformer.ipynb)
+7. [Hybrid ANN + CNN](notebooks/07_Hybrid_ANN_CNN.ipynb)
+8. [Hybrid with cross-stock market features](notebooks/08_Cross_Stock_Market_Features.ipynb)
 
-The repository is being populated with the final notebooks, research documentation, results, and setup instructions. Full reproduction instructions will be added alongside the notebooks.
+See the [reproduction guide](documentation/reproduction.md), [dependency list](requirements.txt), and [data access instructions](data/README.md). The research workflow is preserved; this is not yet a deployed production system.
+
+### Prediction examples (latest saved run)
+
+![Stock 0 validation-window predictions](results/stock_0_predictions.png)
+
+The displayed windows are ordered by anonymized time ID, not a verified chronological sequence.
+
+![Actual versus predicted volatility](results/actual_vs_predicted.png)
 
 Obtain the original data directly from the [Optiver competition data page](https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/data), subject to its terms. Raw competition data is not included.
 
