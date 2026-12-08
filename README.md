@@ -13,6 +13,8 @@ DeepVol investigates whether learned temporal patterns and cross-stock market in
 
 Using historical order-book and trade data, we compare statistical baselines, traditional machine learning, standalone deep learning architectures, and multi-input neural networks under a common validation protocol.
 
+[Read the full research report (PDF)](documentation/DeepVol_Final_Report.pdf) · [Reproduce the experiments](documentation/reproduction.md)
+
 ## Key findings
 
 | Metric | Result |
