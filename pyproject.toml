@@ -1,0 +1,13 @@
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepvol"
+version = "2.0.0.dev0"
+description = "Short-horizon financial volatility forecasting"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
