@@ -2,6 +2,11 @@
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
+
+from deepvol.config import SEQUENCE_LENGTH, NUM_FEATURES
+
+from deepvol.features.sequence import create_stock_sequences
 
 from deepvol.data.loader import (
     load_train,
@@ -96,3 +101,94 @@ def build_training_dataset(
     )
 
     return data
+
+
+
+def build_sequence_dataset(
+    data_dir: str | Path,
+) -> tuple[np.ndarray, pd.DataFrame]:
+    """Build temporal sequences aligned with training labels."""
+
+    train = load_train(data_dir).reset_index(drop=True)
+
+    keys = ["stock_id", "time_id"]
+
+    # Allocate the complete output tensor
+
+    sequences = np.empty(
+        (
+            len(train),
+            SEQUENCE_LENGTH,
+            NUM_FEATURES,
+        ),
+        dtype=np.float32,
+    )
+
+    stock_ids = sorted(train["stock_id"].unique())
+
+    for stock_id in stock_ids:
+
+        # Load one stock at a time
+
+        book = load_book(data_dir, int(stock_id))
+        trades = load_trade(data_dir, int(stock_id))
+
+        stock_sequences, metadata = create_stock_sequences(
+            book,
+            trades,
+            int(stock_id),
+        )
+
+        # Record each generated sequence position
+
+        metadata = metadata.assign(
+            sequence_index=np.arange(len(metadata))
+        )
+
+        # Identify the original training row positions
+
+        labels = train.loc[
+            train["stock_id"] == stock_id,
+            keys,
+        ].copy()
+
+        labels["row_position"] = labels.index
+
+        # Match labels to generated sequences
+
+        matched = labels.merge(
+            metadata,
+            on=keys,
+            how="left",
+            validate="one_to_one",
+            indicator=True,
+        )
+
+        if (matched["_merge"] != "both").any():
+            raise ValueError(
+                f"Missing sequences for stock {stock_id}"
+            )
+
+        # Place sequences in the correct output positions
+
+        row_positions = matched[
+            "row_position"
+        ].to_numpy(dtype=np.intp)
+
+        sequence_indices = matched[
+            "sequence_index"
+        ].to_numpy(dtype=np.intp)
+
+        sequences[row_positions] = (
+            stock_sequences[sequence_indices]
+        )
+
+    # Build metadata in the same order as the tensor
+
+    metadata = train[
+        ["stock_id", "time_id", "target"]
+    ].rename(
+        columns={"target": "target_rv_next"}
+    )
+
+    return sequences, metadata
